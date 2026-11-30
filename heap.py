@@ -50,3 +50,21 @@ class Heap:
                 break
             a[i], a[best] = a[best], a[i]
             i = best
+
+    def replace_top(self, x):
+        # меняем вершину и один раз спускаем вниз, это быстрее чем pop + push
+        if not self.a:
+            raise IndexError("replace_top on empty heap")
+        old = self.a[0]
+        self.a[0] = x
+        self._sift_down(0)
+        return old
+
+    def heapify(self, data):
+        # строим кучу прямо в переданном списке (по месту), O(n)
+        self.a = data
+        for i in range(len(data) // 2 - 1, -1, -1):
+            self._sift_down(i)
+
+    def to_list(self):
+        return self.a
