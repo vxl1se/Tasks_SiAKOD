@@ -24,3 +24,29 @@ class Heap:
                 i = p
             else:
                 break
+
+    def pop(self):
+        if not self.a:
+            raise IndexError("pop from empty heap")
+        top = self.a[0]
+        last = self.a.pop()
+        if self.a:
+            self.a[0] = last
+            self._sift_down(0)
+        return top
+
+    def _sift_down(self, i):
+        a = self.a
+        n = len(a)
+        while True:
+            l = 2 * i + 1
+            r = l + 1
+            best = i
+            if l < n and self.before(a[l], a[best]):
+                best = l
+            if r < n and self.before(a[r], a[best]):
+                best = r
+            if best == i:
+                break
+            a[i], a[best] = a[best], a[i]
+            i = best
