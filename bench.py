@@ -3,7 +3,7 @@ import json
 import random
 import time
 import tracemalloc
-from heap_select import heap_select, reference
+from Heap_Select import heap_select, reference
 from main import read_stream
 
 
